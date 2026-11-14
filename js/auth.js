@@ -51,12 +51,6 @@ function handleLogin(e) {
     }
 }
 
-// スキップ閲覧（デモ用）
-function skipLogin() {
-    localStorage.setItem(AUTH_LOCK_KEY, "false");
-    checkAuthStatus();
-}
-
 // サイトを手動ロック
 function toggleSiteLock() {
     const currentLocked = localStorage.getItem(AUTH_LOCK_KEY) === "true";
@@ -64,7 +58,7 @@ function toggleSiteLock() {
         // 現在ロック中
         checkAuthStatus();
     } else {
-        const confirmLock = confirm("ポートフォリオをパスワード保護状態（ロック）にしますか？\n（初期解除パスワード: portfolio2026）");
+        const confirmLock = confirm("ポートフォリオをパスワード保護状態（ロック）にしますか？");
         if (confirmLock) {
             localStorage.setItem(AUTH_LOCK_KEY, "true");
             checkAuthStatus();
@@ -98,11 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const lockBtn = document.getElementById("lock-site-btn");
     if (lockBtn) {
         lockBtn.addEventListener("click", toggleSiteLock);
-    }
-
-    const skipBtn = document.getElementById("auth-skip-btn");
-    if (skipBtn) {
-        skipBtn.addEventListener("click", skipLogin);
     }
 
     checkAuthStatus();
