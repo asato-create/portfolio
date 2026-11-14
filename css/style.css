@@ -180,27 +180,6 @@ button {
     text-decoration: underline;
 }
 
-/* サイトロックボタン（控えめに配置） */
-.lock-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 12px;
-    border-radius: var(--radius-sm);
-    font-size: 0.825rem;
-    color: var(--text-muted);
-    border: 1px solid var(--border-color);
-    background-color: var(--bg-card-subtle);
-    transition: var(--transition);
-    cursor: pointer;
-}
-
-.lock-btn:hover {
-    color: var(--text-primary);
-    border-color: #cbd5e1;
-    background-color: #e2e8f0;
-}
-
 /* ハンバーガーメニューボタン（左のアイコン・テキストと調和するコンパクトサイズ） */
 .mobile-menu-btn {
     display: none;
@@ -1278,25 +1257,6 @@ button {
         color: var(--primary-color);
         border-color: #bfdbfe;
         text-decoration: none;
-    }
-
-    .nav-lock-item {
-        margin-top: 6px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border-color);
-    }
-
-    .lock-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 12px;
-        font-size: 0.95rem;
-        font-weight: 600;
-        background-color: #ffffff;
-    }
-
-    .lock-btn span {
-        display: inline !important;
     }
 
     /* 背景バックドロップ（タップで閉じる） */

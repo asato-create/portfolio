@@ -1,29 +1,27 @@
 /**
- * Webポートフォリオ - 認証 & サイト保護管理 (オプトイン / 利便性重視)
+ * Webポートフォリオ - セッション認証管理
+ * ブラウザを閉じるとセッションが破棄され、次回アクセス時に再度ログインが必要になります。
  */
 const SITE_PASSWORD = "5tgb6yhn";
-const AUTH_LOCK_KEY = "portfolio_site_is_locked";
+const AUTH_SESSION_KEY = "portfolio_authenticated";
 
-// ロック状態確認
+// 認証状態の確認・反映
 function checkAuthStatus() {
-    const isLocked = localStorage.getItem(AUTH_LOCK_KEY) === "true";
+    const isAuthenticated = sessionStorage.getItem(AUTH_SESSION_KEY) === "true";
     const gateOverlay = document.getElementById("auth-gate");
-    const lockBtnText = document.getElementById("lock-btn-text");
 
-    if (isLocked) {
-        if (gateOverlay) {
-            gateOverlay.classList.remove("hidden");
-            gateOverlay.setAttribute("aria-hidden", "false");
-        }
-        document.body.classList.add("lock-scroll");
-        if (lockBtnText) lockBtnText.textContent = "解除中";
-    } else {
+    if (isAuthenticated) {
         if (gateOverlay) {
             gateOverlay.classList.add("hidden");
             gateOverlay.setAttribute("aria-hidden", "true");
         }
         document.body.classList.remove("lock-scroll");
-        if (lockBtnText) lockBtnText.textContent = "保護";
+    } else {
+        if (gateOverlay) {
+            gateOverlay.classList.remove("hidden");
+            gateOverlay.setAttribute("aria-hidden", "false");
+        }
+        document.body.classList.add("lock-scroll");
     }
 }
 
@@ -36,7 +34,7 @@ function handleLogin(e) {
 
     if (inputVal === SITE_PASSWORD) {
         if (errorMsg) errorMsg.classList.add("hidden");
-        localStorage.setItem(AUTH_LOCK_KEY, "false");
+        sessionStorage.setItem(AUTH_SESSION_KEY, "true");
         checkAuthStatus();
         if (pwdInput) pwdInput.value = "";
     } else {
@@ -51,21 +49,6 @@ function handleLogin(e) {
     }
 }
 
-// サイトを手動ロック
-function toggleSiteLock() {
-    const currentLocked = localStorage.getItem(AUTH_LOCK_KEY) === "true";
-    if (currentLocked) {
-        // 現在ロック中
-        checkAuthStatus();
-    } else {
-        const confirmLock = confirm("ポートフォリオをパスワード保護状態（ロック）にしますか？");
-        if (confirmLock) {
-            localStorage.setItem(AUTH_LOCK_KEY, "true");
-            checkAuthStatus();
-        }
-    }
-}
-
 // パスワード表示切り替え
 function togglePasswordVisibility() {
     const pwdInput = document.getElementById("gate-password-input");
@@ -73,10 +56,11 @@ function togglePasswordVisibility() {
     pwdInput.type = pwdInput.type === "password" ? "text" : "password";
 }
 
+// 初期化
 document.addEventListener("DOMContentLoaded", () => {
-    // 初回訪問時はオープン状態（未設定時は false）
-    if (localStorage.getItem(AUTH_LOCK_KEY) === null) {
-        localStorage.setItem(AUTH_LOCK_KEY, "false");
+    // 過去のローカルストレージ設定が残っていれば整理
+    if (localStorage.getItem("portfolio_site_is_locked") !== null) {
+        localStorage.removeItem("portfolio_site_is_locked");
     }
 
     const authForm = document.getElementById("auth-gate-form");
@@ -89,10 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
         toggleVisBtn.addEventListener("click", togglePasswordVisibility);
     }
 
-    const lockBtn = document.getElementById("lock-site-btn");
-    if (lockBtn) {
-        lockBtn.addEventListener("click", toggleSiteLock);
-    }
-
     checkAuthStatus();
 });
+
+// スクリプト読み込み時点でも即座に状態反映
+checkAuthStatus();
