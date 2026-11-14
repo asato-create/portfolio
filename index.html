@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webポートフォリオ</title>
+    <meta name="description" content="Web・グラフィックデザイン、EC商品ページ、バナー、販促ポスター、マーケティング企画の制作実績ポートフォリオです。">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- ファビコン -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logo-32x32.png">
+
+    <!-- Google Fonts (Noto Sans JP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ヘッダー (TOP画像.png準拠 & モバイルハンバーガーメニュー対応) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="site-brand">
+                <img src="assets/images/logo-32x32.png" alt="ロゴ" class="site-logo-img">
+                <span class="site-title">Webポートフォリオ</span>
+            </a>
+
+            <!-- ハンバーガーメニューボタン（モバイル表示時） -->
+            <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="メニューを開閉" aria-expanded="false" aria-controls="primary-nav">
+                <span class="hamburger-line line-1"></span>
+                <span class="hamburger-line line-2"></span>
+                <span class="hamburger-line line-3"></span>
+            </button>
+
+            <!-- ナビゲーションメニュー -->
+            <nav id="primary-nav" class="site-nav" aria-label="メインナビゲーション">
+                <ul class="nav-list">
+                    <li>
+                        <a href="#about" id="nav-about-link" class="nav-link">
+                            <svg class="nav-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>自己紹介</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" id="nav-contact-link" class="nav-link">
+                            <svg class="nav-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>お問い合わせ</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#privacy" id="nav-privacy-link" class="nav-link">
+                            <svg class="nav-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span>プライバシーポリシー</span>
+                        </a>
+                    </li>
+                    <li class="nav-lock-item">
+                        <button type="button" id="lock-site-btn" class="lock-btn" title="ポートフォリオをパスワード保護する">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span id="lock-btn-text">保護</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- モバイルメニュー用バックドロップ（背景タップで閉じる） -->
+        <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-wrapper">
+        <div class="portfolio-container">
+            <!-- 2カラム作品グリッド (TOP画像.pngと同一の並び順) -->
+            <div id="works-grid" class="works-grid">
+                <!-- JavaScriptにより全10作品が自動レンダリングされます -->
+                <noscript>
+                    <div style="grid-column: 1 / -1; padding: 20px; text-align: center; background: #fff; border-radius: 8px;">
+                        JavaScriptを有効にしてご覧ください。
+                    </div>
+                </noscript>
+            </div>
+        </div>
+    </main>
+
+    <!-- フッター (TOP画像.png準拠) -->
+    <footer class="site-footer">
+        <div class="footer-copy">
+            <span>&copy; 2026</span>
+            <a href="#">Webポートフォリオ</a>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         モーダルウィンドウ群 (作品詳細 / 自己紹介 / お問い合わせ / ポリシー)
+         ====================================================================== -->
+
+    <!-- 1. 作品詳細モーダル -->
+    <div id="work-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="work-modal-title" class="modal-title">作品詳細</h2>
+                <button type="button" class="modal-close-btn" data-close-modal="work-modal" aria-label="閉じる">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- メイン画像表示エリア（クリックで拡大表示、左右矢印で画像切り替え） -->
+                <div id="work-modal-hero-wrap" class="detail-hero-image-wrap" title="クリックで画像を拡大表示">
+                    <button type="button" id="img-arrow-prev" class="img-nav-arrow arrow-prev" aria-label="前の画像">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <img id="work-modal-hero-image" src="" alt="制作物プレビュー" class="detail-hero-image">
+
+                    <button type="button" id="img-arrow-next" class="img-nav-arrow arrow-next" aria-label="次の画像">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <div id="img-counter-badge" class="img-counter-badge">1 / 1</div>
+                </div>
+
+                <!-- ギャラリーサムネイル（複数画像がある場合） -->
+                <div id="work-modal-gallery" class="detail-gallery-strip" style="display: none;"></div>
+
+                <!-- 制作情報グリッド -->
+                <div class="detail-info-grid">
+                    <div class="info-item">
+                        <div class="info-item-label">クライアント</div>
+                        <div id="work-modal-client" class="info-item-value">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-label">制作カテゴリ</div>
+                        <div id="work-modal-category" class="info-item-value">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item-label">使用ツール・言語</div>
+                        <div id="work-modal-tools" class="tool-badge-list"></div>
+                    </div>
+                </div>
+
+                <!-- 制作背景 & 工夫した点 -->
+                <div class="detail-section">
+                    <h3 class="detail-section-title">制作背景・デザインの意図</h3>
+                    <ul id="work-modal-points" class="detail-points-list"></ul>
+                </div>
+
+                <!-- 前後の作品ナビゲーション -->
+                <div class="modal-nav-bar">
+                    <button type="button" id="work-modal-prev" class="modal-nav-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <span>前の作品</span>
+                    </button>
+                    <button type="button" id="work-modal-next" class="modal-nav-btn">
+                        <span>次の作品</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 自己紹介モーダル (自己紹介 – Webポートフォリオ.html 準拠) -->
+    <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="about-modal-title" class="modal-title">自己紹介</h2>
+                <button type="button" class="modal-close-btn" data-close-modal="about-modal" aria-label="閉じる">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- プロフィール概要 -->
+                <div class="about-hero">
+                    <div class="about-avatar-wrap">
+                        <img src="assets/images/剣ヶ峰-白黒-300x300.jpg" alt="プロフィール写真" class="about-avatar-img">
+                    </div>
+                    <div class="about-intro-text">
+                        <h3>Webデザイナー / マーケター</h3>
+                        <p>マーケティング思考を軸に、成果を生み出すデザイン制作と企画立案を行っています。</p>
+                    </div>
+                </div>
+
+                <!-- スキル表示 -->
+                <div class="about-skills-wrap">
+                    <img src="assets/images/スキル-300x45.png" alt="対応スキル（Photoshop, Illustrator, HTML, CSS, JavaScript 等）" class="about-skills-img">
+                    <p style="font-size: 0.85rem; color: #64748b;">Photoshop / Illustrator / PowerPoint / HTML5 / CSS3 / JavaScript / アクセス解析</p>
+                </div>
+
+                <!-- 経歴・メッセージ -->
+                <div class="about-bio-text">
+                    <p>高校卒業後、雑誌の卸売、飲食店、サーバー管理の仕事を経て旅行代理店に就職し、インターネット上で航空券等の販売業務をするようになりました。</p>
+                    <p>人数が少なかったこともあり行う業務は多岐にわたりました。仕入先との調整やお客様対応、WEBサイト管理や画像処理、商品を売るためマーケティングの業務について独学で勉強したり、調べたりしながら仕事をしていました。</p>
+                    <p>独学でしかなかったマーケティングや画像処理、それに伴うデザインの技術を基本から学びたいと考え、学校に通いマーケティングデザイナー科で勉強しました。</p>
+                    <p>卒業後、自社商品を独自のECサイトで運用している会社に就職し、しばらくは画像処理やバナー制作をしていました。後に物流部門を兼務することになり、委託先物流センターやBtoB担当者、実店舗やBtoCカスタマーセンターの問い合わせなどを担当していました。</p>
+                    <p>契約期間が終わり沖縄へ移住、ホテルのマーケティング部署に就職し、画像の加工や店舗内のPOPやチラシなどの制作物作成、ウェブサイトの情報発信やSNSの投稿、それに対するアクセス解析をして戦略立案や施策を考え実行し集客をしていました。</p>
+                    <p>デザインの基礎は理解しておりますので、それぞれの商品やブランドイメージに合わせて、成果物を制作することは可能です。</p>
+                    <p>今後はマーケティングの考えを元に、今までの経験や技能を活かしながら業務へ励む所存です。</p>
+                </div>
+
+                <!-- 連絡先案内 -->
+                <div class="about-contact-banner">
+                    <span>Mail：asato4797@gmail.com</span>
+                    <a href="mailto:asato4797@gmail.com" class="contact-direct-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        メールを送信
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. お問い合わせモーダル (お問い合わせ – Webポートフォリオ.html 準拠) -->
+    <div id="contact-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="contact-modal-title" class="modal-title">お問い合わせ</h2>
+                <button type="button" class="modal-close-btn" data-close-modal="contact-modal" aria-label="閉じる">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 20px; font-size: 0.95rem; color: #475569;">
+                    ご意見・ご相談、制作に関するお問い合わせは以下のフォームよりご連絡ください。
+                </p>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name" class="form-label">氏名 <span class="required">*</span></label>
+                        <input type="text" id="contact-name" class="form-input" required placeholder="例：山田 太郎">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email" class="form-label">メールアドレス <span class="required">*</span></label>
+                        <input type="email" id="contact-email" class="form-input" required placeholder="example@domain.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-subject" class="form-label">題名</label>
+                        <input type="text" id="contact-subject" class="form-input" placeholder="お問い合わせの件名">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-message" class="form-label">メッセージ本文 (任意)</label>
+                        <textarea id="contact-message" class="form-textarea" placeholder="メッセージを入力してください"></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit-btn">
+                        <span>送信する</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. プライバシーポリシーモーダル (プライバシーポリシー – Webポートフォリオ.html 準拠) -->
+    <div id="privacy-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="privacy-modal-title" class="modal-title">プライバシーポリシー</h2>
+                <button type="button" class="modal-close-btn" data-close-modal="privacy-modal" aria-label="閉じる">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body privacy-content">
+                <h3>私たちについて</h3>
+                <p>当Webサイト（Webポートフォリオ）は、これまでの制作実績やデザイン作品をご紹介することを目的として運営しております。</p>
+
+                <h3>お問い合わせフォームで収集する個人情報</h3>
+                <p>当サイトではお問い合わせいただく際にお名前やメールアドレス等の個人情報を入力していただいております。これらの個人情報は、ご返事する際に利用するものであり、それ以外の目的で利用することはございません。なお、収集した個人情報は、法令に基づく場合を除き、本人の同意なく第三者へ開示することはありません。</p>
+
+                <h3>メディア</h3>
+                <p>サイトに画像をアップロードする際、位置情報 (EXIF GPS) を含む画像をアップロードするべきではありません。サイトの訪問者は、サイトから画像をダウンロードして位置データを抽出することができます。</p>
+
+                <h3>Cookie（クッキー）</h3>
+                <p>当サイトでは、利便性の向上やアクセスの解析のためにCookieを使用する場合があります。Cookieはお客様のブラウザを識別することはできますが、お客様個人を特定するものではありません。ブラウザの設定によりCookieの受け入れを拒否することも可能です。</p>
+
+                <h3>免責事項</h3>
+                <p>当サイトに掲載されている情報の正確性には万全を期しておりますが、利用者が当サイトの情報を用いて行う一切の行為について、当方は何ら責任を負うものではありません。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 画像フルスクリーンライトボックス -->
+    <div id="lightbox-modal" class="lightbox-overlay" onclick="closeLightbox()">
+        <button type="button" class="lightbox-close-btn" aria-label="閉じる">&times;</button>
+        <button type="button" id="lightbox-arrow-prev" class="lightbox-nav-arrow arrow-prev" aria-label="前の画像">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <img id="lightbox-image" src="" alt="拡大画像" class="lightbox-image" onclick="event.stopPropagation()">
+        <button type="button" id="lightbox-arrow-next" class="lightbox-nav-arrow arrow-next" aria-label="次の画像">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+        <div id="lightbox-counter-badge" class="lightbox-counter-badge">1 / 1</div>
+    </div>
+
+    <!-- 6. パスワード保護ゲート (オプトイン／手動保護時に有効化) -->
+    <div id="auth-gate" class="auth-gate-overlay hidden" aria-hidden="true" role="dialog" aria-labelledby="gate-title">
+        <div class="auth-card">
+            <div class="auth-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h1 id="gate-title" class="auth-title">Webポートフォリオ</h1>
+            <p class="auth-desc">掲載している制作物には守秘義務・権利配慮を含むものがあるため、閲覧にはパスワードが必要です。</p>
+
+            <form id="auth-gate-form">
+                <div class="password-input-group">
+                    <input type="password" id="gate-password-input" placeholder="パスワードを入力" autocomplete="current-password" required>
+                    <button type="button" id="toggle-password-visibility" class="toggle-pwd-btn" aria-label="パスワードの表示切り替え">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <div id="gate-error-message" class="auth-error hidden"></div>
+                <button type="submit" class="auth-submit-btn">
+                    <span>閲覧を開始する</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </form>
+
+            <button type="button" id="auth-skip-btn" class="auth-skip-btn">パスワードなしで閲覧する（デモ表示）</button>
+
+            <div class="auth-hint">
+                <span>※ 初期パスワード: <code>portfolio2026</code></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
