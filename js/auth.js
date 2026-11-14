@@ -1,7 +1,7 @@
 /**
  * Webポートフォリオ - 認証 & サイト保護管理 (オプトイン / 利便性重視)
  */
-const SITE_PASSWORD = "portfolio2026";
+const SITE_PASSWORD = "5tgb6yhn";
 const AUTH_LOCK_KEY = "portfolio_site_is_locked";
 
 // ロック状態確認
