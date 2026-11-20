@@ -508,6 +508,13 @@ button {
     transition: opacity 0.2s ease, transform 0.25s ease;
 }
 
+.detail-hero-video {
+    background-color: #0f172a;
+    width: 100%;
+    outline: none;
+    cursor: default;
+}
+
 /* 画像切り替え矢印ボタン（複数画像がある場合に表示） */
 .img-nav-arrow {
     position: absolute;
@@ -626,6 +633,7 @@ button {
 }
 
 .gallery-thumb-item {
+    position: relative;
     width: 80px;
     height: 80px;
     border: 2px solid var(--border-color);
@@ -639,6 +647,20 @@ button {
     align-items: center;
     justify-content: center;
     transition: var(--transition);
+}
+
+.gallery-video-indicator {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
 }
 
 .gallery-thumb-item.active {
@@ -966,7 +988,8 @@ button {
     visibility: visible;
 }
 
-.lightbox-image {
+.lightbox-image,
+.lightbox-video {
     max-width: 95vw;
     max-height: 95vh;
     object-fit: contain;
@@ -974,9 +997,11 @@ button {
     border-radius: var(--radius-sm);
     transform: scale(0.95);
     transition: transform 0.25s ease;
+    cursor: default;
 }
 
-.lightbox-overlay.active .lightbox-image {
+.lightbox-overlay.active .lightbox-image,
+.lightbox-overlay.active .lightbox-video {
     transform: scale(1);
 }
 

@@ -128,7 +128,7 @@ const WORKS_DATA = [
         tools: ["PowerPoint", "Photoshop", "Illustrator"],
         thumbnail: "assets/images/アップセルサイネージ.jpg",
         images: [
-            "assets/images/アップセルサイネージ.jpg"
+            "assets/images/アップセルサイネージ.mp4"
         ],
         points: [
             "「客室アップグレードのご案内」など、館内滞在中の顧客単価向上（アップセル施策）を図るためのデジタルサイネージを制作しました。",
@@ -289,6 +289,42 @@ function handleImageError(imgElem, title) {
     }
 }
 
+// 動画ファイル判定
+function isVideoUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    return /\.(mp4|webm|ogg|mov)$/i.test(url.split("?")[0]);
+}
+
+// 作品詳細モーダルのメディア（画像 / 動画）表示制御
+function displayWorkMedia(src, alt = "") {
+    const heroImg = document.getElementById("work-modal-hero-image");
+    const heroVideo = document.getElementById("work-modal-hero-video");
+    const heroWrap = document.getElementById("work-modal-hero-wrap");
+
+    if (isVideoUrl(src)) {
+        if (heroImg) heroImg.style.display = "none";
+        if (heroVideo) {
+            heroVideo.style.display = "block";
+            heroVideo.src = src;
+            heroVideo.load();
+            heroVideo.play().catch(() => {});
+        }
+        if (heroWrap) heroWrap.title = "動画プレビュー";
+    } else {
+        if (heroVideo) {
+            heroVideo.pause();
+            heroVideo.style.display = "none";
+            heroVideo.src = "";
+        }
+        if (heroImg) {
+            heroImg.style.display = "block";
+            heroImg.src = src;
+            heroImg.alt = alt;
+        }
+        if (heroWrap) heroWrap.title = "クリックで画像を拡大表示";
+    }
+}
+
 // 3. 作品詳細モーダル
 function openWorkModal(index) {
     currentWorkIndex = index;
@@ -298,7 +334,6 @@ function openWorkModal(index) {
     currentImageIndex = 0;
 
     const modalTitle = document.getElementById("work-modal-title");
-    const heroImg = document.getElementById("work-modal-hero-image");
     const galleryStrip = document.getElementById("work-modal-gallery");
     const clientVal = document.getElementById("work-modal-client");
     const categoryVal = document.getElementById("work-modal-category");
@@ -319,11 +354,9 @@ function openWorkModal(index) {
         pointsList.innerHTML = work.points.map(p => `<li class="detail-point-item">${p}</li>`).join("");
     }
 
-    // メイン画像
-    if (heroImg) {
-        heroImg.src = work.images[0] || work.thumbnail;
-        heroImg.alt = `${work.title} - 1/${work.images.length}`;
-    }
+    // メインメディア（画像 / 動画）
+    const initialSrc = (work.images && work.images[0]) || work.thumbnail;
+    displayWorkMedia(initialSrc, `${work.title} - 1/${work.images ? work.images.length : 1}`);
 
     // 矢印ボタンとカウンターの表示制御
     const hasMultipleImages = work.images && work.images.length > 1;
@@ -351,11 +384,18 @@ function openWorkModal(index) {
     if (galleryStrip) {
         if (hasMultipleImages) {
             galleryStrip.style.display = "flex";
-            galleryStrip.innerHTML = work.images.map((src, imgIdx) => `
+            galleryStrip.innerHTML = work.images.map((src, imgIdx) => {
+                const isVideo = isVideoUrl(src);
+                const thumbSrc = isVideo ? (work.thumbnail || src) : src;
+                return `
                 <div class="gallery-thumb-item ${imgIdx === 0 ? 'active' : ''}" data-index="${imgIdx}">
-                    <img src="${src}" alt="${work.title} - ${imgIdx + 1}" loading="lazy">
+                    <img src="${thumbSrc}" alt="${work.title} - ${imgIdx + 1}" loading="lazy">
+                    ${isVideo ? `
+                    <span class="gallery-video-indicator" title="動画">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </span>` : ''}
                 </div>
-            `).join("");
+            `;}).join("");
 
             galleryStrip.querySelectorAll(".gallery-thumb-item").forEach(item => {
                 item.addEventListener("click", () => {
@@ -382,20 +422,16 @@ function openWorkModal(index) {
     history.replaceState(null, "", `#work-${work.id}`);
 }
 
-// 画像の切り替え処理
+// メディア（画像 / 動画）の切り替え処理
 function switchWorkImage(imgIndex) {
     const work = WORKS_DATA[currentWorkIndex];
     if (!work || !work.images || !work.images[imgIndex]) return;
 
     currentImageIndex = imgIndex;
+    const currentSrc = work.images[imgIndex];
+    const currentAlt = `${work.title} - ${imgIndex + 1}/${work.images.length}`;
 
-    const heroImg = document.getElementById("work-modal-hero-image");
-    if (heroImg) {
-        heroImg.style.opacity = "0.5";
-        heroImg.src = work.images[imgIndex];
-        heroImg.alt = `${work.title} - ${imgIndex + 1}/${work.images.length}`;
-        setTimeout(() => { heroImg.style.opacity = "1"; }, 80);
-    }
+    displayWorkMedia(currentSrc, currentAlt);
 
     // カウンターバッジ更新
     const counterBadge = document.getElementById("img-counter-badge");
@@ -405,11 +441,9 @@ function switchWorkImage(imgIndex) {
 
     // ライトボックス表示中ならライトボックスも連動更新
     const lbModal = document.getElementById("lightbox-modal");
-    const lbImg = document.getElementById("lightbox-image");
-    const lbBadge = document.getElementById("lightbox-counter-badge");
-    if (lbModal && lbModal.classList.contains("active") && lbImg) {
-        lbImg.src = work.images[imgIndex];
-        lbImg.alt = `${work.title} - ${imgIndex + 1}/${work.images.length}`;
+    if (lbModal && lbModal.classList.contains("active")) {
+        displayLightboxMedia(currentSrc, currentAlt);
+        const lbBadge = document.getElementById("lightbox-counter-badge");
         if (lbBadge) {
             lbBadge.textContent = `${imgIndex + 1} / ${work.images.length}`;
         }
@@ -474,6 +508,15 @@ function openModal(modalId) {
 function closeModal(modalId) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
+
+    if (modalId === "work-modal") {
+        const heroVideo = document.getElementById("work-modal-hero-video");
+        if (heroVideo) {
+            heroVideo.pause();
+            heroVideo.src = "";
+        }
+    }
+
     modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lock-scroll");
@@ -485,6 +528,11 @@ function closeModal(modalId) {
 }
 
 function closeAllModals() {
+    const heroVideo = document.getElementById("work-modal-hero-video");
+    if (heroVideo) {
+        heroVideo.pause();
+        heroVideo.src = "";
+    }
     document.querySelectorAll(".modal-overlay").forEach(m => {
         m.classList.remove("active");
         m.setAttribute("aria-hidden", "true");
@@ -496,17 +544,42 @@ function closeAllModals() {
     }
 }
 
-// ライトボックス（画像フルスクリーン拡大）
+// ライトボックス内のメディア（画像 / 動画）表示制御
+function displayLightboxMedia(src, alt = "") {
+    const lbImg = document.getElementById("lightbox-image");
+    const lbVideo = document.getElementById("lightbox-video");
+
+    if (isVideoUrl(src)) {
+        if (lbImg) lbImg.style.display = "none";
+        if (lbVideo) {
+            lbVideo.style.display = "block";
+            lbVideo.src = src;
+            lbVideo.load();
+            lbVideo.play().catch(() => {});
+        }
+    } else {
+        if (lbVideo) {
+            lbVideo.pause();
+            lbVideo.style.display = "none";
+            lbVideo.src = "";
+        }
+        if (lbImg) {
+            lbImg.style.display = "block";
+            lbImg.src = src;
+            lbImg.alt = alt;
+        }
+    }
+}
+
+// ライトボックス（メディアフルスクリーン拡大）
 function openLightbox(src, alt = "") {
     const lb = document.getElementById("lightbox-modal");
-    const lbImg = document.getElementById("lightbox-image");
     const lbBadge = document.getElementById("lightbox-counter-badge");
     const lbArrowPrev = document.getElementById("lightbox-arrow-prev");
     const lbArrowNext = document.getElementById("lightbox-arrow-next");
 
-    if (!lb || !lbImg) return;
-    lbImg.src = src;
-    lbImg.alt = alt;
+    if (!lb) return;
+    displayLightboxMedia(src, alt);
 
     const work = WORKS_DATA[currentWorkIndex];
     const hasMultiple = work && work.images && work.images.length > 1;
@@ -523,6 +596,11 @@ function openLightbox(src, alt = "") {
 
 function closeLightbox() {
     const lb = document.getElementById("lightbox-modal");
+    const lbVideo = document.getElementById("lightbox-video");
+    if (lbVideo) {
+        lbVideo.pause();
+        lbVideo.src = "";
+    }
     if (lb) lb.classList.remove("active");
 }
 
