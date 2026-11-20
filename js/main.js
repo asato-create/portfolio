@@ -31,7 +31,6 @@ const WORKS_DATA = [
         thumbnail: "assets/images/おせち.jpg",
         images: [
             "assets/images/おせち.jpg",
-            "assets/images/おせち-768x307.jpg"
         ],
         points: [
             "素材にこだわった高級寿しを販売している企業様で、ご年配夫婦の需要が多いことから、落ち着いた感じと高級感を出すため、黒を基調に金と銀をあしらった背景を選定しました。",
@@ -591,8 +590,8 @@ function setupImageSliderEvents() {
     window.addEventListener("keydown", (e) => {
         const workModal = document.getElementById("work-modal");
         const lbModal = document.getElementById("lightbox-modal");
-        const isModalOpen = (workModal && workModal.classList.contains("active")) || 
-                            (lbModal && lbModal.classList.contains("active"));
+        const isModalOpen = (workModal && workModal.classList.contains("active")) ||
+            (lbModal && lbModal.classList.contains("active"));
 
         if (!isModalOpen) return;
 
