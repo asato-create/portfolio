@@ -2,6 +2,9 @@
  * Webポートフォリオ - メインスクリプト (TOP画像.png & htmlフォルダ完全準拠)
  */
 
+// Formspree お問い合わせフォーム送信先URL
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mgakjjvv";
+
 // 1. 全10作品データ（TOP画像.pngの順序・内容に完全一致）
 const WORKS_DATA = [
     {
@@ -500,6 +503,15 @@ function nextWork() {
 function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (!modal) return;
+
+    if (modalId === "contact-modal") {
+        const statusEl = document.getElementById("contact-status");
+        if (statusEl) {
+            statusEl.className = "form-status hidden";
+            statusEl.textContent = "";
+        }
+    }
+
     modal.classList.add("active");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("lock-scroll");
@@ -765,20 +777,97 @@ function setupModals() {
     }
 }
 
-// お問い合わせフォーム処理
-function handleContactSubmit(e) {
+// お問い合わせステータス表示ヘルパー
+function setContactStatus(type, message) {
+    const statusEl = document.getElementById("contact-status");
+    if (!statusEl) return;
+    statusEl.className = `form-status ${type}`;
+    statusEl.textContent = message;
+}
+
+// お問い合わせフォーム処理 (Formspree 経由で直接送信)
+async function handleContactSubmit(e) {
     e.preventDefault();
+    const form = e.target;
     const name = document.getElementById("contact-name").value.trim();
     const email = document.getElementById("contact-email").value.trim();
     const subject = document.getElementById("contact-subject").value.trim();
     const message = document.getElementById("contact-message").value.trim();
+    const gotchaEl = document.getElementById("contact-gotcha");
 
-    // メールリンク生成
-    const mailtoUri = `mailto:asato4797@gmail.com?subject=${encodeURIComponent(subject || 'Webポートフォリオからのお問い合わせ')}&body=${encodeURIComponent(`氏名: ${name}\nメールアドレス: ${email}\n\n${message}`)}`;
+    // スパム対策（ハニーポットに入力がある場合は中断）
+    if (gotchaEl && gotchaEl.value) {
+        return;
+    }
 
-    alert(`お問い合わせを受け付けました。\n\n氏名: ${name} 様\n返信先: ${email}\n\nメーラーが起動します。内容を確認の上送信してください。`);
-    window.location.href = mailtoUri;
-    closeModal("contact-modal");
+    // Formspree エンドポイント未設定チェック
+    if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID")) {
+        setContactStatus(
+            "error",
+            "送信先が未設定です。js/main.js の FORMSPREE_ENDPOINT に Formspree のフォームURLを設定してください。"
+        );
+        return;
+    }
+
+    const submitBtn = document.getElementById("contact-submit-btn");
+    const submitText = document.getElementById("contact-submit-text");
+    const statusEl = document.getElementById("contact-status");
+
+    if (statusEl) {
+        statusEl.className = "form-status hidden";
+        statusEl.textContent = "";
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitText) submitText.textContent = "送信中...";
+
+    try {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                _replyto: email,
+                _subject: subject || "Webポートフォリオからのお問い合わせ",
+                message
+            })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+            setContactStatus(
+                "success",
+                `${name} 様、お問い合わせありがとうございます。メールを送信しました。`
+            );
+            form.reset();
+        } else {
+            const errorDetail = Array.isArray(result.errors)
+                ? result.errors.map(err => err.message).join(" / ")
+                : "";
+            setContactStatus(
+                "error",
+                errorDetail
+                    ? `送信に失敗しました: ${errorDetail}`
+                    : "送信に失敗しました。入力内容をご確認の上、再度お試しください。"
+            );
+        }
+    } catch (error) {
+        console.error("Formspree submit error:", error);
+        const fileProtocolHint = window.location.protocol === "file:"
+            ? "（ローカルファイルを直接開いている場合は送信できないため、Webサーバー経由でお試しください）"
+            : "";
+        setContactStatus(
+            "error",
+            `通信エラーが発生し送信できませんでした。時間をおいて再度お試しください。${fileProtocolHint}`
+        );
+    } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = "送信する";
+    }
 }
 
 // 7. URLハッシュによるルーティング
