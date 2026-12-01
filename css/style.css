@@ -845,43 +845,6 @@ button {
     line-height: 1.8;
 }
 
-.about-contact-banner {
-    margin-top: 28px;
-    padding: 20px;
-    background-color: var(--primary-light);
-    border: 1px solid #bfdbfe;
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.about-contact-banner span {
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.contact-direct-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: var(--primary-color);
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: var(--radius-sm);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: var(--transition);
-}
-
-.contact-direct-btn:hover {
-    background-color: var(--text-link-hover);
-    color: #ffffff;
-    text-decoration: none;
-}
-
 /* 9. お問い合わせモーダル */
 .contact-form {
     display: flex;
@@ -1305,10 +1268,5 @@ button {
 
     .work-thumbnail {
         max-height: 280px;
-    }
-
-    .about-contact-banner {
-        flex-direction: column;
-        text-align: center;
     }
 }
