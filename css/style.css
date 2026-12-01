@@ -14,7 +14,7 @@
 :root {
     /* カラーパレット（TOP画像.pngに合わせた明るく清潔感あるトーン） */
     --bg-page: #f1f3f5;
-    --bg-header: #ffffff;
+    --bg-header: #e9ecef;
     --bg-card: #ffffff;
     --bg-card-subtle: #f8fafc;
     --bg-footer: #e9ecef;
@@ -372,7 +372,11 @@ button {
 .site-footer {
     background-color: var(--bg-footer);
     border-top: 1px solid var(--border-color);
-    padding: 28px 24px;
+    height: 65px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     font-size: 0.875rem;
     color: var(--text-muted);
@@ -1162,6 +1166,11 @@ button {
     .header-inner {
         padding: 0 16px;
         height: 60px;
+    }
+
+    .site-footer {
+        height: 61px;
+        padding: 0 16px;
     }
 
     /* タイトルをはっきり・くっきり見せる */
