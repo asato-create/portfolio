@@ -2,7 +2,7 @@
  * Webポートフォリオ - セッション認証管理
  * ブラウザを閉じるとセッションが破棄され、次回アクセス時に再度ログインが必要になります。
  */
-const SITE_PASSWORD = "5tgb6yhn";
+const SITE_PASSWORD = "Qxzd8FD7CV@Yn$h";
 const AUTH_SESSION_KEY = "portfolio_authenticated";
 
 // 認証状態の確認・反映
