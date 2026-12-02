@@ -14,9 +14,9 @@ const WORKS_DATA = [
         category: "バナー制作",
         categoryTag: "ECバナー",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/松葉がに.jpg",
+        thumbnail: "assets/images/matsubagani.jpg",
         images: [
-            "assets/images/松葉がに.jpg"
+            "assets/images/matsubagani.jpg"
         ],
         points: [
             "島根県の企業様で、ブランド商品の松葉ガニを売りたいとのことでバナー制作しました。",
@@ -31,9 +31,9 @@ const WORKS_DATA = [
         category: "バナー制作",
         categoryTag: "ECバナー",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/おせち.jpg",
+        thumbnail: "assets/images/osechi.jpg",
         images: [
-            "assets/images/おせち.jpg",
+            "assets/images/osechi.jpg"
         ],
         points: [
             "素材にこだわった高級寿しを販売している企業様で、ご年配夫婦の需要が多いことから、落ち着いた感じと高級感を出すため、黒を基調に金と銀をあしらった背景を選定しました。",
@@ -48,18 +48,18 @@ const WORKS_DATA = [
         category: "商品ページ制作",
         categoryTag: "EC商品ページ",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/信州お茶3種セット白抜き.jpg",
+        thumbnail: "assets/images/ocha-1.jpg",
         images: [
-            "assets/images/信州お茶3種セット白抜き.jpg",
-            "assets/images/信州お茶3種セット2.jpg",
-            "assets/images/信州お茶3種セット3.jpg",
-            "assets/images/信州お茶3種セット4.jpg",
-            "assets/images/信州お茶3種セット5.jpg",
-            "assets/images/信州お茶3種セット6.jpg",
-            "assets/images/信州お茶3種セット7.jpg",
-            "assets/images/信州お茶3種セット8.jpg",
-            "assets/images/信州お茶3種セット9.jpg",
-            "assets/images/信州お茶3種セット10.jpg"
+            "assets/images/ocha-1.jpg",
+            "assets/images/ocha-2.jpg",
+            "assets/images/ocha-3.jpg",
+            "assets/images/ocha-4.jpg",
+            "assets/images/ocha-5.jpg",
+            "assets/images/ocha-6.jpg",
+            "assets/images/ocha-7.jpg",
+            "assets/images/ocha-8.jpg",
+            "assets/images/ocha-9.jpg",
+            "assets/images/ocha-10.jpg"
         ],
         points: [
             "地域に根付き貢献をしたいと考えている企業様で、堅実さや真面目さパッケージの抑え目な色使いから、他の配色でぼけないようにするため、商品それぞれに合わせた色1色に抑えました。",
@@ -74,13 +74,13 @@ const WORKS_DATA = [
         category: "商品ページ制作",
         categoryTag: "EC商品ページ",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/黒さつま鶏おつまみセット1-1.jpg",
+        thumbnail: "assets/images/kurosatsuma-1.jpg",
         images: [
-            "assets/images/黒さつま鶏おつまみセット1-1.jpg",
-            "assets/images/黒さつま鶏おつまみセット2-1.jpg",
-            "assets/images/黒さつま鶏おつまみセット3.jpg",
-            "assets/images/黒さつま鶏おつまみセット4.jpg",
-            "assets/images/黒さつま鶏おつまみセット5.jpg"
+            "assets/images/kurosatsuma-1.jpg",
+            "assets/images/kurosatsuma-2.jpg",
+            "assets/images/kurosatsuma-3.jpg",
+            "assets/images/kurosatsuma-4.jpg",
+            "assets/images/kurosatsuma-5.jpg"
         ],
         points: [
             "黒さつま鶏を生産から加工や販売まで行っている企業様で、鶏だけではなく加工品も売りたいとのことで商品ページを制作しました。",
@@ -95,9 +95,9 @@ const WORKS_DATA = [
         category: "ポスター制作",
         categoryTag: "館内販促",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/館内テイクアウト商品.jpg",
+        thumbnail: "assets/images/takeout.jpg",
         images: [
-            "assets/images/館内テイクアウト商品.jpg"
+            "assets/images/takeout.jpg"
         ],
         points: [
             "宿泊時にディナーを利用しないお客様向けに少しでも売上を上げるための施策で、ホテルオリジナルのバーガーとソーキ丼のポスターを制作しました。",
@@ -112,9 +112,9 @@ const WORKS_DATA = [
         category: "チケット制作",
         categoryTag: "金券・印刷物",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/お食事無料招待券-表裏.png",
+        thumbnail: "assets/images/meal_ticket.png",
         images: [
-            "assets/images/お食事無料招待券-表裏.png"
+            "assets/images/meal_ticket.png"
         ],
         points: [
             "地元リピーター獲得の施策で、宿泊していただいたお客様に配布するため、高級感が出るよう光沢のある厚めの紙に、管理のため連番でナンバリングできるよう印刷会社へ依頼しました。",
@@ -129,9 +129,9 @@ const WORKS_DATA = [
         category: "サイネージ制作",
         categoryTag: "デジタルサイネージ",
         tools: ["PowerPoint", "Photoshop", "Illustrator"],
-        thumbnail: "assets/images/アップセルサイネージ.jpg",
+        thumbnail: "assets/images/signage.jpg",
         images: [
-            "assets/images/アップセルサイネージ.mp4"
+            "assets/images/signage.mp4"
         ],
         points: [
             "「客室アップグレードのご案内」など、館内滞在中の顧客単価向上（アップセル施策）を図るためのデジタルサイネージを制作しました。",
@@ -146,9 +146,9 @@ const WORKS_DATA = [
         category: "ポスター制作",
         categoryTag: "館内販促",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/202307カラハイぜんざいかき氷_page-0001.jpg",
+        thumbnail: "assets/images/kakigori.jpg",
         images: [
-            "assets/images/202307カラハイぜんざいかき氷_page-0001.jpg"
+            "assets/images/kakigori.jpg"
         ],
         points: [
             "毎月変わるホテルのバー（カラハイ）の施策で、エレベーターに貼るA3サイズのポスターを制作しました。",
@@ -164,9 +164,9 @@ const WORKS_DATA = [
         category: "横断幕制作",
         categoryTag: "会場装飾",
         tools: ["Photoshop", "Illustrator"],
-        thumbnail: "assets/images/202402寿太志・静香ご結婚おめでとうございます横幕.jpg",
+        thumbnail: "assets/images/wedding.jpg",
         images: [
-            "assets/images/202402寿太志・静香ご結婚おめでとうございます横幕.jpg"
+            "assets/images/wedding.jpg"
         ],
         points: [
             "ホテルの披露宴会場のメインステージに掲示する横断幕（「寿 太志＆静香 ご結婚おめでとうございます」）を制作しました。",
@@ -181,26 +181,26 @@ const WORKS_DATA = [
         category: "Webサイト制作 & 企画提案",
         categoryTag: "企画・Web制作",
         tools: ["HTML5", "CSS3", "JavaScript", "Photoshop", "Illustrator"],
-        thumbnail: "assets/images/卒業課題制作Webポートフォリオ2.jpg",
+        thumbnail: "assets/images/grad-1.jpg",
         images: [
-            "assets/images/卒業課題制作Webポートフォリオ2.jpg",
-            "assets/images/dai1kadai.jpg",
-            "assets/images/dai2kadai1-1.jpg",
-            "assets/images/dai2kadai2.jpg",
-            "assets/images/dai2kadai3.jpg",
-            "assets/images/dai2kadai4.jpg",
-            "assets/images/dai2kadai5.jpg",
-            "assets/images/dai2kadai6.jpg",
-            "assets/images/dai2kadai7.jpg",
-            "assets/images/dai2kadai8.jpg",
-            "assets/images/dai2kadai9.jpg",
-            "assets/images/dai3kadai2.jpg",
-            "assets/images/dai3kadai3.jpg",
-            "assets/images/dai3kadai4.jpg",
-            "assets/images/dai3kadai5.jpg",
-            "assets/images/dai3kadai6.jpg",
-            "assets/images/dai3kadai7.jpg",
-            "assets/images/dai3kadai8.jpg"
+            "assets/images/grad-1.jpg",
+            "assets/images/grad-2.jpg",
+            "assets/images/grad-3.jpg",
+            "assets/images/grad-4.jpg",
+            "assets/images/grad-5.jpg",
+            "assets/images/grad-6.jpg",
+            "assets/images/grad-7.jpg",
+            "assets/images/grad-8.jpg",
+            "assets/images/grad-9.jpg",
+            "assets/images/grad-10.jpg",
+            "assets/images/grad-11.jpg",
+            "assets/images/grad-12.jpg",
+            "assets/images/grad-13.jpg",
+            "assets/images/grad-14.jpg",
+            "assets/images/grad-15.jpg",
+            "assets/images/grad-16.jpg",
+            "assets/images/grad-17.jpg",
+            "assets/images/grad-18.jpg"
         ],
         points: [
             "【第一課題：婚活＆いなべ市ブランディング企画】（制作期間2週間）結婚・婚活イベントといなべ市を結びつけ地域活性化を図る提案。「恋愛成就パワースポット巡り」を企画し、宇賀渓の滝を背景に黄金比構図でチラシをデザイン。",
